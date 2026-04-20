@@ -1,0 +1,143 @@
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            backdrop-filter: blur(1px);
+            background: rgba(255, 255, 255, 0.1);
+            max-width: 400px;
+            margin: 40px auto;
+            border-radius: 8px;
+            box-shadow: 0px 0px 10px #000000;
+            padding: 30px;
+            margin-top: 200px;
+        }
+        
+        .bg {
+            background-image: url(./images/background.jpg);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+           height: 100vh;
+           width: 100vw;
+           position: fixed;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #ffffff;
+           
+        }
+        
+        input[type="text"] {
+            width: calc(100% - 18px);
+            padding: 8px;
+            font-size: 16px;
+            margin-bottom: 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+              text-transform: uppercase;
+           
+        }
+
+        input[type="text"]:focus {
+            border-color: #ff01dd;
+            outline: none;
+        }
+
+        input[type="text"]::placeholder {
+            color: #999;
+            text-transform: capitalize;
+        }
+
+        button {
+            width: 50%;
+            padding: 10px;
+            background: linear-gradient(45deg, #f93fa5, #3dd5ff);
+            color: white;
+            border: none;
+            margin-left: 25%;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 17px;
+            cursor: pointer;
+        }
+        button:hover {
+            transform: scale(1.05);
+            background: linear-gradient(45deg, #ff008c, #00c8ff);
+        }
+        .result {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 20px;
+            color: #1ae10f;
+        }
+
+
+
+
+/* ========================= */
+/* 📱 Mobile View (max 600px) */
+/* ========================= */
+@media (max-width: 600px) {
+    .container {
+        max-width: 70%;
+        padding: 20px;
+        margin: 120px auto;
+    }
+     .bg {
+        background-size: cover;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    input[type="text"] {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    button {
+        width: 50%;
+        margin-left: 25%;
+        font-size: 10px;
+    }
+
+    .result {
+        font-size: 15px;
+    }
+}
+
+/* ========================= */
+/* 📱 Tablet View (601px–1024px) */
+/* ========================= */
+@media (min-width: 601px) and (max-width: 1024px) {
+    .container {
+        max-width: 50%;
+        padding: 25px;
+        margin: 150px auto;
+    }
+
+    .bg {
+        background-size: cover;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    button {
+        width: 60%;
+        margin-left: 20%;
+    }
+
+    .result {
+        font-size: 19px;
+    }
+}
+ 
