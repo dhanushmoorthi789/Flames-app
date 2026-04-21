@@ -3,50 +3,51 @@ function removeCommon(str1, str2) {
     let arr2 = str2.split('');
 
     for (let i = 0; i < arr1.length; i++) {
-        let idx = arr2.indexOf(arr1[i]);
-        if (idx !== -1) {
-            arr1[i] = '';
-            arr2[idx] = '';
+        let index = arr2.indexOf(arr1[i]);
+        if (index !== -1) {
+            arr1[i] = null;
+            arr2[index] = null;
         }
     }
 
-    let newStr1 = arr1.filter(c => c !== '').join('');
-    let newStr2 = arr2.filter(c => c !== '').join('');
+    let count1 = arr1.filter(c => c !== null).length;
+    let count2 = arr2.filter(c => c !== null).length;
 
-    return newStr1.length + newStr2.length;
+    return count1 + count2;
 }
 
 function calculateFLAMES() {
     let name1 = document.getElementById('name1').value.toLowerCase().replace(/\s/g, '');
     let name2 = document.getElementById('name2').value.toLowerCase().replace(/\s/g, '');
 
-    if (!name1 || !name2) {
+    const output = document.getElementById('output');
 
-          const output = document.getElementById('output');
-                output.style.color = 'red';
-                output.textContent = "Please enter both names!";
-                return;
+    if (!name1 || !name2) {
+        output.style.color = 'red';
+        output.textContent = "Please enter both names!";
         return;
     }
 
     let count = removeCommon(name1, name2);
+
     let flames = ["Friends🫂", "Love💘", "Affection💕", "Marriage🫱🏻‍🫲🏼", "Enemy😈", "Sibling🧑🏼‍🤝‍👨🏻"];
 
-    while (flames.length > 1) {
-        let removeIndex = (count % flames.length) - 1;
+    let index = 0;
 
-        if (removeIndex >= 0) {
-            flames.splice(removeIndex, 1);
-            flames = flames.slice(removeIndex).concat(flames.slice(0, removeIndex));
-        } else {
-            flames.pop();
-        }
+    while (flames.length > 1) {
+        index = (index + count - 1) % flames.length;
+        flames.splice(index, 1);
     }
 
     let result = flames[0];
 
-    document.getElementById('output').innerHTML =
-        "Relationship Status: <b>" + result + "</b>";
+    output.style.color = 'green';
+
+    output.classList.remove('result-animate');
+void output.offsetWidth;
+output.classList.add('result-animate');
+
+output.innerHTML = "Relationship Status: <b>" + result + "</b>";
 
     changeBackground(result);
 }
@@ -79,3 +80,20 @@ function changeBackground(result) {
 }
 
 document.getElementById('calculateBtn').addEventListener('click', calculateFLAMES);
+
+document.getElementById('calculateBtn').addEventListener('click', function (e) {
+    const button = e.currentTarget;
+
+    const circle = document.createElement("span");
+    const diameter = Math.max(button.clientWidth, button.clientHeight);
+
+    circle.style.width = circle.style.height = diameter + "px";
+    circle.style.left = e.offsetX - diameter / 2 + "px";
+    circle.style.top = e.offsetY - diameter / 2 + "px";
+    circle.classList.add("ripple");
+
+    const ripple = button.getElementsByClassName("ripple")[0];
+    if (ripple) ripple.remove();
+
+    button.appendChild(circle);
+});
